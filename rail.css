@@ -20,3 +20,12 @@ body.has-rail{padding-left:64px}
  .rail a span,.rail .rl span,.rail .chev,.rail hr{display:none}.rail .sub{flex-direction:row;display:flex}.rail a,.rail .rl{width:auto}
  .rail.rail-fixed{position:static}body.has-rail{padding-left:0}
 }
+
+/* top bar for standalone dashboards */
+.sitebar{position:fixed;top:0;left:64px;right:0;height:56px;z-index:40;display:flex;align-items:center;gap:6px;padding:0 20px;background:#0b1424f2;border-bottom:1px solid #8cc4ff22;backdrop-filter:blur(8px);font-family:Helvetica,"Helvetica Neue",Arial,sans-serif}
+.sitebar .cr{flex:1;font-size:13px;font-weight:700;color:#98a2b3}.sitebar .cr b{color:#e8ebf0}
+.sitebar a.ib{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#98a2b3;text-decoration:none}.sitebar a.ib:hover{background:#8cc4ff1a;color:#fff}
+.sitebar svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.sitebar svg.f{fill:currentColor;stroke:none}
+.sitebar .av{display:flex;align-items:center;gap:10px;margin-left:6px;color:#98a2b3;font-weight:700;font-size:13px;text-decoration:none}.sitebar .av img{width:34px;height:34px;border-radius:50%;background:#fff;padding:3px;object-fit:contain}
+body.has-sitebar{padding-top:56px}
+@media(max-width:900px){.sitebar{position:static;left:auto}body.has-sitebar{padding-top:0}.sitebar .av span{display:none}}
