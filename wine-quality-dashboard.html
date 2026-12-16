@@ -338,6 +338,10 @@
     .grid{grid-template-columns:1fr;}
     .kpi-strip{grid-template-columns:repeat(2,1fr);}
   }
+
+  /* layout fix: let grid cards shrink so nothing overflows */
+  .chart-grid>*,.kpi-row>*,.grid>*,.charts>*,main>*{min-width:0}
+  .chart-box,.chart-wrap{position:relative;max-width:100%}canvas{max-width:100%}
 </style>
 <link rel="stylesheet" href="./rail.css">
 </head>
