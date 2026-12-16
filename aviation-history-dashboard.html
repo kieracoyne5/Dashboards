@@ -4,8 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Pioneer Era — Aviation Accidents, 1908–1926</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
   :root{
@@ -30,7 +28,7 @@
       radial-gradient(ellipse at 95% 5%, rgba(91,122,148,0.16), transparent 45%),
       var(--ink-0);
     color:var(--paper);
-    font-family:'Inter', sans-serif;
+    font-family:Helvetica,"Helvetica Neue",Arial,sans-serif;
     min-height:100vh;
     padding:0 0 60px;
   }
@@ -56,7 +54,7 @@
     pointer-events:none;
   }
   .eyebrow{
-    font-family:'IBM Plex Mono', monospace;
+    font-family:Helvetica,"Helvetica Neue",Arial,sans-serif;
     font-size:11px;
     letter-spacing:.22em;
     text-transform:uppercase;
@@ -66,7 +64,7 @@
   }
   .eyebrow::before{ content:""; width:26px; height:1px; background:var(--brass-bright); display:inline-block; }
   h1{
-    font-family:'Special Elite', monospace;
+    font-family:Helvetica,"Helvetica Neue",Arial,sans-serif;
     font-weight:400;
     font-size:clamp(30px,4.6vw,46px);
     line-height:1.15;
@@ -88,12 +86,12 @@
   .controls{ display:flex; flex-wrap:wrap; gap:28px; align-items:flex-end; margin-top:30px; }
   .control-group{ display:flex; flex-direction:column; gap:8px; }
   .control-label{
-    font-family:'IBM Plex Mono', monospace; font-size:10px; letter-spacing:.14em;
+    font-family:Helvetica,"Helvetica Neue",Arial,sans-serif; font-size:10px; letter-spacing:.14em;
     text-transform:uppercase; color:var(--paper-dim);
   }
   .pill-row{ display:flex; gap:6px; flex-wrap:wrap; }
   .pill{
-    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:.02em;
+    font-family:Helvetica,"Helvetica Neue",Arial,sans-serif; font-size:12px; letter-spacing:.02em;
     padding:8px 14px; border-radius:999px; border:1px solid var(--line);
     background:transparent; color:var(--paper-dim); cursor:pointer; transition:all .15s ease;
   }
@@ -104,7 +102,7 @@
   .pill.active[data-cat="Private"]{ background:#6b6456; border-color:#6b6456; }
 
   .slider-box{ min-width:280px; }
-  .slider-vals{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--brass-bright); margin-top:2px; }
+  .slider-vals{ font-family:Helvetica,"Helvetica Neue",Arial,sans-serif; font-size:12px; color:var(--brass-bright); margin-top:2px; }
   .dual-range{ position:relative; height:20px; }
   .dual-range input[type=range]{
     position:absolute; top:6px; left:0; right:0; width:100%; height:2px;
@@ -119,7 +117,7 @@
   .dual-range .track-fill{ position:absolute; top:9px; height:2px; background:var(--brass); border-radius:2px; }
 
   .reset-btn{
-    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+    font-family:Helvetica,"Helvetica Neue",Arial,sans-serif; font-size:11px; letter-spacing:.08em; text-transform:uppercase;
     color:var(--paper-dim); background:none; border:1px solid var(--line); border-radius:6px;
     padding:9px 14px; cursor:pointer; transition:.15s;
   }
@@ -133,12 +131,12 @@
   }
   .kpi{ background:var(--ink-1); padding:22px; position:relative; }
   .kpi-label{
-    font-family:'IBM Plex Mono', monospace; font-size:10px; letter-spacing:.12em;
+    font-family:Helvetica,"Helvetica Neue",Arial,sans-serif; font-size:10px; letter-spacing:.12em;
     text-transform:uppercase; color:var(--paper-dim); margin-bottom:10px;
   }
-  .kpi-value{ font-family:'Special Elite', monospace; font-size:30px; line-height:1.1; }
+  .kpi-value{ font-family:Helvetica,"Helvetica Neue",Arial,sans-serif; font-size:30px; line-height:1.1; }
   .kpi-value span{
-    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--paper-dim);
+    font-family:Helvetica,"Helvetica Neue",Arial,sans-serif; font-size:12px; color:var(--paper-dim);
     font-weight:400; margin-left:4px; display:block; margin-top:4px;
   }
   @media (max-width:700px){ .kpi-strip{ grid-template-columns:repeat(2,1fr); } }
@@ -156,9 +154,9 @@
     filter:drop-shadow(-1px 1px 2px rgba(0,0,0,0.4));
   }
   .panel-head{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px; }
-  .panel-title{ font-family:'Special Elite', monospace; font-size:18px; }
+  .panel-title{ font-family:Helvetica,"Helvetica Neue",Arial,sans-serif; font-size:18px; }
   .panel-hint{
-    font-family:'IBM Plex Mono', monospace; font-size:10px; color:var(--paper-dim);
+    font-family:Helvetica,"Helvetica Neue",Arial,sans-serif; font-size:10px; color:var(--paper-dim);
     text-transform:uppercase; letter-spacing:.06em;
   }
   .panel-note{ font-size:12.5px; color:var(--paper-dim); margin:0 0 16px; }
@@ -173,11 +171,11 @@
     display:grid; grid-template-columns:90px 1fr auto; gap:14px; align-items:start;
   }
   .log-entry:last-child{ border-bottom:none; }
-  .log-date{ font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--brass-bright); white-space:nowrap; }
+  .log-date{ font-family:Helvetica,"Helvetica Neue",Arial,sans-serif; font-size:11px; color:var(--brass-bright); white-space:nowrap; }
   .log-body{ font-size:12.5px; line-height:1.55; color:var(--paper-dim); }
   .log-body b{ color:var(--paper); font-weight:600; }
   .log-fat{
-    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--brick-bright);
+    font-family:Helvetica,"Helvetica Neue",Arial,sans-serif; font-size:12px; color:var(--brick-bright);
     text-align:right; white-space:nowrap;
   }
   .log-list::-webkit-scrollbar{ width:6px; }
@@ -185,13 +183,14 @@
 
   footer{
     margin-top:40px; padding-top:22px; border-top:1px solid var(--line);
-    font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--paper-dim);
+    font-family:Helvetica,"Helvetica Neue",Arial,sans-serif; font-size:11px; color:var(--paper-dim);
     display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
   }
   footer a{ color:var(--brass-bright); text-decoration:none; }
 
   @media (max-width:880px){ .grid{ grid-template-columns:1fr; } }
 </style>
+<link rel="stylesheet" href="./rail.css">
 </head>
 <body>
 <div class="wrap">
@@ -314,7 +313,7 @@ const COLOR_MUTED = '#4a5568';
 const GRID_COLOR = 'rgba(237,231,217,0.06)';
 const TEXT_DIM = '#93a0ac';
 
-Chart.defaults.font.family = "'IBM Plex Mono', monospace";
+Chart.defaults.font.family = "Helvetica, Arial, sans-serif";
 Chart.defaults.color = TEXT_DIM;
 Chart.defaults.borderColor = GRID_COLOR;
 
@@ -517,5 +516,6 @@ document.getElementById('resetBtn').addEventListener('click', ()=>{
 updateSliderUI();
 renderAll();
 </script>
+<script src="./site.js" data-variant="dark"></script>
 </body>
 </html>

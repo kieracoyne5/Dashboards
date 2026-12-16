@@ -1,332 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kiera Coyne</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='9' fill='%230a1120'/%3E%3Crect x='8' y='18' width='4' height='9' rx='1' fill='%23e3c065'/%3E%3Crect x='15' y='12' width='4' height='15' rx='1' fill='%23e3c065'/%3E%3Crect x='22' y='7' width='4' height='20' rx='1' fill='%23c9a227'/%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#0a1120;
-    --bg-2:#0f1a2e;
-    --card:#101c33;
-    --ink:#eef1f6;
-    --ink-dim:#8a97b0;
-    --line:#22314c;
-    --accent:#c9a227;
-    --accent-bright:#e3c065;
-  }
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
-  body{
-    background:
-      radial-gradient(ellipse at 10% -10%, rgba(201,162,39,0.08), transparent 45%),
-      radial-gradient(ellipse at 95% 0%, rgba(45,90,140,0.16), transparent 45%),
-      var(--bg);
-    color:var(--ink);
-    font-family:'Inter', sans-serif;
-    min-height:100vh;
-  }
-  .wrap{ max-width:960px; margin:0 auto; padding:0 28px 80px; }
-
-  /* Top nav bar */
-  .topbar{
-    position:sticky; top:0; z-index:10;
-    background:rgba(15,26,46,0.88);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);
-  }
-  .topbar-inner{
-    max-width:960px; margin:0 auto; padding:0 28px;
-    display:flex; align-items:center; justify-content:space-between;
-    height:64px;
-  }
-  .brand{ display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); }
-  .brand-mark{
-    width:34px; height:34px; border-radius:9px;
-    background:linear-gradient(155deg, var(--accent-bright), var(--accent) 65%, #8a6c1c);
-    display:flex; align-items:center; justify-content:center;
-  }
-  .kc-logo-nav{
-    width:40px; height:40px; display:flex; align-items:center; justify-content:center;
-  }
-  .kc-logo-nav img{
-    max-width:100%; max-height:100%; object-fit:contain;
-    filter:drop-shadow(0 0 1px rgba(255,255,255,0.1));
-  }
-  .brand-name{ font-family:'IBM Plex Mono', monospace; font-size:13px; letter-spacing:.02em; color:var(--ink); }
-  .top-nav{
-    font-family:'IBM Plex Mono', monospace; font-size:12.5px; letter-spacing:.03em;
-    display:flex; gap:6px; align-items:center;
-  }
-  .top-nav button{
-    color:var(--ink-dim); background:none; border:none; cursor:pointer;
-    padding:8px 14px; border-radius:999px;
-    transition:color .15s ease, background .15s ease;
-    font-family:inherit; font-size:inherit; letter-spacing:inherit;
-  }
-  .top-nav button:hover{ color:var(--ink); background:rgba(255,255,255,0.05); }
-  .top-nav button.active{ color:var(--bg); background:var(--accent-bright); }
-  .top-nav a{ text-decoration:none; color:var(--ink-dim); }
-
-  /* Header */
-  header{ padding:60px 0 40px; border-bottom:1px solid var(--line); }
-  .eyebrow{
-    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:.2em;
-    text-transform:uppercase; color:var(--accent-bright); margin:0 0 16px;
-  }
-  h1{
-    font-family:'Fraunces', serif; font-weight:600; font-size:clamp(34px,5vw,52px);
-    line-height:1.05; margin:0 0 16px; letter-spacing:-.01em;
-  }
-  .sub{ max-width:560px; color:var(--ink-dim); font-size:16px; line-height:1.65; margin:0; }
-
-  /* Sections */
-  .section{ display:none; }
-  .section.active{ display:block; }
-
-  /* Home section */
-  .experience-summary{
-    margin-top:48px; padding:40px; border:1px solid var(--line);
-    border-radius:8px; background:var(--card);
-  }
-  .experience-summary h2{
-    font-family:'Fraunces', serif; font-weight:600; font-size:28px;
-    margin:0 0 24px; color:var(--ink);
-  }
-  .experience-text{
-    color:var(--ink-dim); font-size:15px; line-height:1.7; margin:0 0 32px;
-  }
-  .companies-section h3{
-    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:.2em;
-    text-transform:uppercase; color:var(--accent-bright); margin:0 0 24px;
-  }
-  .company-logos{
-    display:grid; grid-template-columns:repeat(auto-fit, minmax(120px, 1fr));
-    gap:24px; align-items:center;
-  }
-  .company-logo{
-    height:80px; background:rgba(255,255,255,0.04); border-radius:6px;
-    border:1px solid var(--line); display:flex; align-items:center;
-    justify-content:center; text-align:center; padding:16px;
-  }
-  .company-logo img{
-    max-width:100%; max-height:60px; object-fit:contain;
-  }
-  .company-logo-name{
-    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:.1em;
-    color:var(--ink-dim); text-transform:uppercase;
-  }
-
-  /* Gallery */
-  .gallery{ display:grid; gap:24px; margin-top:48px; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); }
-  .card{
-    display:grid; grid-template-columns:1fr; gap:16px; align-items:stretch;
-    padding:0; border:1px solid var(--line); border-radius:8px;
-    background:var(--card); text-decoration:none; color:inherit;
-    transition:border-color .15s ease, transform .15s ease; overflow:hidden;
-    position:relative;
-  }
-  .card:hover{ border-color:var(--accent-bright); transform:translateY(-4px); }
-  .tool-badge{
-    position:absolute; top:12px; right:12px; z-index:2;
-    font-family:'IBM Plex Mono', monospace; font-size:9.5px; font-weight:600;
-    letter-spacing:.06em; text-transform:uppercase;
-    padding:4px 9px; border-radius:999px;
-    background:rgba(10,17,32,0.75); backdrop-filter:blur(4px);
-    border:1px solid rgba(255,255,255,0.15); color:#fff;
-  }
-  .tool-badge.powerbi{ color:#f0c869; border-color:rgba(240,200,105,0.35); }
-  .tool-badge.tableau{ color:#8fb4d9; border-color:rgba(143,180,217,0.35); }
-  .gallery-group-label{
-    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:.18em;
-    text-transform:uppercase; color:var(--accent-bright);
-    margin:40px 0 4px; display:flex; align-items:center; gap:10px;
-  }
-  .gallery-group-label:first-child{ margin-top:8px; }
-  .gallery-group-label::after{
-    content:""; flex:1; height:1px; background:var(--line);
-  }
-  .gallery-group-note{ color:var(--ink-dim); font-size:13px; margin:0 0 20px; }
-  .card-preview{
-    width:100%; height:150px; background:rgba(255,255,255,0.02);
-    display:flex; align-items:center; justify-content:center;
-    font-size:14px; color:var(--ink-dim); overflow:hidden;
-  }
-  .card-preview img{
-    width:100%; height:100%; object-fit:cover;
-  }
-  .card-content{
-    padding:24px;
-  }
-  .card-tag{
-    font-family:'IBM Plex Mono', monospace; font-size:10px; letter-spacing:.14em;
-    text-transform:uppercase; color:var(--accent-bright); margin-bottom:10px; display:block;
-  }
-  .card-title{ font-family:'Fraunces', serif; font-weight:600; font-size:20px; margin:0 0 8px; color:var(--ink); }
-  .card-desc{ color:var(--ink-dim); font-size:13px; line-height:1.6; margin:0; }
-  @media (max-width:640px){
-    .brand-name{ display:none; }
-    .company-logos{ grid-template-columns:repeat(2, 1fr); }
-    .gallery{ grid-template-columns:1fr; }
-  }
-
-  footer{
-    margin-top:56px; padding-top:24px; border-top:1px solid var(--line);
-    font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--ink-dim);
-  }
-  footer a{ color:var(--accent-bright); text-decoration:none; }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kiera Coyne | Analytics Leader</title>
+<meta name="description" content="Kiera Coyne, Analytics Leader. BI dashboards in Tableau, Power BI and HTML.">
+<script>try{var t=localStorage.getItem('fd-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="./rail.css">
+<link rel="stylesheet" href="./site.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell"><div class="rw" id="rail"></div>
+<div class="content" id="main">
+<div class="top"><div class="crumb">Kiera Coyne &nbsp;/&nbsp; <b>Home</b></div>
+<button class="ib" id="th" aria-label="Toggle light and dark mode"><svg class="i moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="i sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></button>
+<a class="ib" href="https://www.linkedin.com/in/kiera-coyne/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="f" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+<a class="ib" href="https://public.tableau.com/app/profile/kiera5778/vizzes" target="_blank" rel="noopener" aria-label="Tableau Public"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg></a>
+<a class="ib" href="./Kiera-Coyne-Resume.pdf" target="_blank" rel="noopener" aria-label="Resume (PDF)"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg></a>
+<a class="av" href="./index.html"><img src="./kc-logo.png" alt=""><span>Kiera Coyne</span></a></div>
+<section class="hero plain"><div><p class="hi">Hello, I&rsquo;m Kiera</p><h1>Analytics Leader</h1>
+<p class="lead">Business Intelligence Manager with 8+ years of experience transforming data into actionable insights. I have a passion for designing really cool dashboards with a set of data.</p>
+<p class="lead">Check out some of the dashboards I created and a style guide. Specialized in Tableau, Power BI, SQL, Snowflake, and Python.</p>
+<div class="btns"><a class="btn pri" href="./portfolio.html">View portfolio <svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></a><a class="btn" href="./Kiera-Coyne-Resume.pdf" target="_blank" rel="noopener">R&eacute;sum&eacute; <svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg></a><a class="btn" href="https://www.linkedin.com/in/kiera-coyne/" target="_blank" rel="noopener">LinkedIn <svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg></a><a class="btn" href="mailto:kieracoyne4@gmail.com">kieracoyne4@gmail.com</a></div></div>
+<img class="me" src="./me.jpeg" alt="Kiera Coyne"></section>
+<section class="stats flat"><div class="stat"><div class="l">Experience</div><strong>8+ yrs</strong><p>Turning data into dashboards leaders use</p></div><div class="stat"><div class="l">Reach</div><strong>1,000+</strong><p>Business users supported at Apple</p></div><div class="stat"><div class="l">Federal funding</div><strong>$20B+</strong><p>Monitored across 70+ programs</p></div><div class="stat"><div class="l">Revenue portfolio</div><strong>$3B</strong><p>Covered by executive dashboards at Vail</p></div></section>
+<section class="card"><div class="sec-h"><h2>Where I&rsquo;ve worked</h2></div>
+<p class="sec-s">Hover, focus or tap a company to see the roles I held and what I delivered there.</p><div class="flow"><div class="col"><button class="node" type="button" aria-expanded="false"><span class="logo"><img src="./grant-thornton-logo.png" alt=""></span><span><span class="nm">Grant Thornton</span><span class="dt">Aug 2019 &ndash; Sep 2022</span><span class="rl2">Advisory Senior Associate</span></span><span class="hint"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l10 5-10 5L2 7l10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg> Roles &amp; highlights</span><span class="pop" role="tooltip"><h4>Grant Thornton LLC</h4><div class="r"><b>Advisory Senior Associate</b><em>Aug 2021 &ndash; Sep 2022</em></div><div class="r"><b>Advisory Associate</b><em>Aug 2019 &ndash; Aug 2021</em></div><ul><li>Power BI dashboards and predictive models monitoring <b>$20B+ in federal funding</b> across 70+ programs</li><li>Automated workforce analytics, <b>cutting delivery times 50%</b></li><li>Tools adopted by <b>5+ federal divisions</b>, with White House&ndash;level leadership as an audience</li></ul><div class="fs">Digital Transformation and Management</div></span></button><div class="join"></div><div class="client"><span>Clients: <b>Dept. of State, NASA, DHS, Veterans Affairs</b></span></div></div><div class="arr" aria-hidden="true"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></div><div class="col"><button class="node" type="button" aria-expanded="false"><span class="logo"><img src="./hcltech-logo.png" alt=""></span><span><span class="nm">HCL, Starschema</span><span class="dt">Sep 2022 &ndash; Mar 2024</span><span class="rl2">Business Intelligence Manager</span></span><span class="hint"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l10 5-10 5L2 7l10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg> Roles &amp; highlights</span><span class="pop" role="tooltip"><h4>HCL, Starschema</h4><div class="r"><b>Business Intelligence Manager</b><em>Sep 2022 &ndash; Mar 2024</em></div><ul><li>Directed a <b>9-person BI team</b>, 100+ analyses per year</li><li>Designed Apple&rsquo;s <b>Tableau design system</b>, showcased at Tableau Conference 2023</li><li>Automation <b>cut prep time 75%</b> (~400 analyst hours a year)</li><li>Reusable Tableau analytics products used by <b>500+ stakeholders</b></li></ul><div class="fs">Client: Apple, U.S. Sales Channel</div></span></button><div class="join"></div><div class="client"><img src="./apple-logo.png" alt="Apple"><span>Client: <b>Apple</b><br>U.S. Sales Channel</span></div></div><div class="arr" aria-hidden="true"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></div><div class="col"><button class="node" type="button" aria-expanded="false"><span class="logo"><img src="./vail-logo.png" alt=""></span><span><span class="nm">Vail Resorts</span><span class="dt">Mar 2024 &ndash; Sep 2025</span><span class="rl2">Manager, Financial Data Analyst</span></span><span class="hint"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l10 5-10 5L2 7l10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg> Roles &amp; highlights</span><span class="pop" role="tooltip"><h4>Vail Resorts</h4><div class="r"><b>Manager, Financial Data Analyst</b><em>Mar 2024 &ndash; Sep 2025</em></div><ul><li>Owned BI strategy for FP&amp;A with <b>200+ stakeholders</b></li><li>Architected the <b>Snowflake</b> analytics platform</li><li>Executive Tableau dashboards across a <b>$3B revenue portfolio</b></li><li>Automation <b>cut manual prep 40%</b> and <b>boosted accuracy 25%</b></li></ul></span></button><div class="join"></div><div class="client"><span>Owned <b>BI strategy for FP&amp;A</b><br>200+ stakeholders</span></div></div><div class="arr" aria-hidden="true"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></div><div class="col"><button class="node" type="button" aria-expanded="false"><span class="logo"><img src="./hcltech-logo.png" alt=""></span><span><span class="nm">HCL, Starschema</span><span class="dt">Sep 2025 &ndash; Present</span><span class="rl2">AI &amp; Business Intelligence Manager</span></span><span class="hint"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l10 5-10 5L2 7l10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg> Roles &amp; highlights</span><span class="pop" role="tooltip"><h4>HCL, Starschema (now)</h4><div class="r"><b>AI &amp; Business Intelligence Manager</b><em>Sep 2025 &ndash; Present</em></div><ul><li><b>10+ core dashboards</b> delivered, on a roadmap to 50+</li><li>Supporting <b>1,000+ business users</b></li><li>Integrating <b>AI into Tableau</b></li></ul><div class="fs">Client: Apple</div></span></button><div class="join"></div><div class="client"><img src="./apple-logo.png" alt="Apple"><span>Client: <b>Apple</b><br>U.S. Sales Channel</span></div></div></div></section>
+<section class="two"><div><h2>What I work in</h2><div class="chips" style="margin-top:12px"><span class="chip">Tableau</span><span class="chip">Power BI</span><span class="chip">SQL</span><span class="chip">Snowflake</span><span class="chip">Python</span><span class="chip">Dataiku</span><span class="chip">KPI Strategy</span><span class="chip">Data Governance</span><span class="chip">Executive Storytelling</span><span class="chip">Predictive Analytics</span><span class="chip">AI-Enabled Analytics</span></div></div>
+<div><h2>Education</h2><p class="ed"><b>Virginia Tech</b> &middot; Blacksburg, VA<br>B.S. in Business, Business Information Technology (Computer-Based Decision Support Systems)<br>Minor in Entrepreneurship (New Venture Growth)</p></div></section>
+<section class="fun"><h2>Beyond the Dashboard</h2><div class="funrow"><div class="fn"><span class="fe">🐕</span><b>Dog Parent</b></div><div class="fn"><span class="fe">📚</span><b>Avid Reader</b></div><div class="fn"><span class="fe">🥾</span><b>Hiking Enthusiast</b></div><div class="fn"><span class="fe">🧗</span><b>Rock Climbing</b></div></div></section>
 
-  <div class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="./index.html">
-        <div class="kc-logo-nav">
-          <img src="./kc-logo.png" alt="Kiera Coyne">
-        </div>
-        <span class="brand-name">Kiera Coyne</span>
-      </a>
-      <nav class="top-nav">
-        <button class="nav-btn active" data-section="home">Home</button>
-        <button class="nav-btn" data-section="portfolio">Portfolio</button>
-        <a href="./style-guide.html" style="padding:8px 14px;">Style Guide</a>
-        <a href="./about.html" style="padding:8px 14px;">About Me</a>
-      </nav>
-    </div>
-  </div>
-
-<div class="wrap">
-  <!-- Home Section -->
-  <div id="home" class="section active">
-    <header>
-      <p class="eyebrow">Hello, I'm Kiera</p>
-      <h1>Analytics Leader</h1>
-      <p class="sub">Business Intelligence Manager with 7+ years of experience transforming data into actionable insights.</p>
-      <p class="sub">I have a passion for designing really cool dashboards with a set of data!</p>
-      <p class="sub">Check out some of the dashboards I created and a style guide! Specialized in Tableau, Power BI, SQL, Snowflake, and Python.</p>
-    </header>
-
-    <div class="experience-summary">
-      <h2>Experience</h2>
-      <p class="experience-text">I've led BI initiatives across multiple organizations, creating data-driven solutions that inform business strategy. Most recently, I managed Business Intelligence for Apple's U.S. Sales & Finance organization, where I built dashboards and analytics platforms used by hundreds of stakeholders daily.</p>
-      <p class="experience-text">My expertise spans data engineering, visualization design, and cross-functional collaboration, helping teams at all levels understand their data and make better decisions.</p>
-
-      <div class="companies-section">
-        <h3>Companies & Organizations</h3>
-        <div class="company-logos">
-          <div class="company-logo">
-            <img src="./apple-logo.png" alt="Apple">
-          </div>
-          <div class="company-logo">
-            <img src="./hcltech-logo.png" alt="HCL Tech">
-          </div>
-          <div class="company-logo">
-            <img src="./vail-logo.png" alt="VAIL">
-          </div>
-          <div class="company-logo">
-            <img src="./grant-thornton-logo.png" alt="Grant Thornton">
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Portfolio Section -->
-  <div id="portfolio" class="section">
-    <header>
-      <p class="eyebrow">Kiera Coyne · Dashboard Portfolio</p>
-      <h1>Data, visualized<br>a few ways at a time.</h1>
-      <p class="sub">I built the same two datasets twice: once styled to Tableau's native capabilities, once to Power BI's, so you can compare how each tool shapes the result.</p>
-    </header>
-
-    <p class="gallery-group-label">Tableau-style</p>
-    <p class="gallery-group-note">Cross-filtering, dual-range slicers, and click-to-isolate, all built with what Tableau does out of the box.</p>
-    <div class="gallery">
-      <a class="card" href="./wine-quality-dashboard.html">
-        <span class="tool-badge tableau">Tableau</span>
-        <div class="card-preview">
-          <img src="./wine-preview.svg" alt="Wine Quality Dashboard Preview">
-        </div>
-        <div class="card-content">
-          <span class="card-tag">Wine Quality</span>
-          <h2 class="card-title">Wine Quality Analysis</h2>
-          <p class="card-desc">1,377 red and white Vinho Verde bottles, filtered by flight and quality score.</p>
-        </div>
-      </a>
-
-      <a class="card" href="./aviation-history-dashboard.html">
-        <span class="tool-badge tableau">Tableau</span>
-        <div class="card-preview">
-          <img src="./aviation-preview.svg" alt="Aviation History Dashboard Preview">
-        </div>
-        <div class="card-content">
-          <span class="card-tag">Aviation History</span>
-          <h2 class="card-title">Aviation History Analysis</h2>
-          <p class="card-desc">The first 100 recorded fatal aviation accidents, from the Wright Flyer through the early airmail age.</p>
-        </div>
-      </a>
-    </div>
-
-    <p class="gallery-group-label">Power BI-style</p>
-    <p class="gallery-group-note">Filter pane, bookmarks, conditional formatting, and focus mode, all built with what Power BI does out of the box.</p>
-    <div class="gallery">
-      <a class="card" href="./wine-quality-powerbi.html">
-        <span class="tool-badge powerbi">Power BI</span>
-        <div class="card-preview" style="background:linear-gradient(135deg,#3d0f1f,#7B1E3D 55%,#8a2a4a);">
-          <svg width="34" height="34" viewBox="0 0 16 16" fill="none"><rect x="1" y="8" width="3" height="6" rx="0.5" fill="#e0be63"/><rect x="6.5" y="4" width="3" height="10" rx="0.5" fill="#e0be63"/><rect x="12" y="1" width="3" height="13" rx="0.5" fill="#e0be63"/></svg>
-        </div>
-        <div class="card-content">
-          <span class="card-tag">Wine Quality</span>
-          <h2 class="card-title">Wine Quality Analysis</h2>
-          <p class="card-desc">Same dataset, rebuilt with Power BI's native tools: filter pane, bookmarks, conditional formatting, and focus mode.</p>
-        </div>
-      </a>
-
-      <a class="card" href="./aviation-history-powerbi.html">
-        <span class="tool-badge powerbi">Power BI</span>
-        <div class="card-preview" style="background:linear-gradient(135deg,#0d1a2b,#1C3350 55%,#2c4763);">
-          <svg width="34" height="34" viewBox="0 0 16 16" fill="none"><path d="M8 1.5 9 6l5.5.5-4 3.5 1.2 5.5L8 12.5 4.3 15.5 5.5 10 1.5 6.5 7 6z" fill="#d9a857"/></svg>
-        </div>
-        <div class="card-content">
-          <span class="card-tag">Aviation History</span>
-          <h2 class="card-title">Aviation History Analysis</h2>
-          <p class="card-desc">Same pioneer-era archive, rebuilt with Power BI's native tools: slicers, bookmarks, conditional formatting, and focus mode.</p>
-        </div>
-      </a>
-    </div>
-  </div>
-
-  <footer>
-    Built with HTML, CSS &amp; Chart.js · <a href="https://github.com/kieracoyne5/Dashboards" target="_blank" rel="noopener">source on GitHub</a>
-  </footer>
-</div>
-
-<script>
-  function showSection(section){
-    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-    const target = document.getElementById(section);
-    if(target) target.classList.add('active');
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-    const btn = document.querySelector(`.nav-btn[data-section="${section}"]`);
-    if(btn) btn.classList.add('active');
-  }
-
-  document.querySelectorAll('.nav-btn').forEach(btn => {
-    btn.addEventListener('click', function(){
-      showSection(this.getAttribute('data-section'));
-      history.replaceState(null, '', this.getAttribute('data-section') === 'portfolio' ? '#portfolio' : './index.html');
-    });
-  });
-
-  // Deep-link support: index.html#portfolio jumps straight to the Portfolio tab,
-  // so the About page (and anywhere else) can link here reliably.
-  if(location.hash === '#portfolio'){
-    showSection('portfolio');
-  }
-</script>
-</body>
-</html>
+<footer class="pf">Built with HTML, CSS &amp; Chart.js &middot; <a href="https://github.com/kieracoyne5/Dashboards" target="_blank" rel="noopener">source on GitHub</a></footer>
+</div></div>
+<script src="./site.js"></script>
+</body></html>

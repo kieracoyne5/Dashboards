@@ -24,7 +24,7 @@
   body{
     background:var(--canvas);
     color:var(--text);
-    font-family:'Segoe UI', 'Segoe UI Web', system-ui, -apple-system, Arial, sans-serif;
+    font-family:Helvetica,"Helvetica Neue",Arial,sans-serif;
     min-height:100vh;
   }
 
@@ -164,6 +164,7 @@
     .dual-range{ width:160px; }
   }
 </style>
+<link rel="stylesheet" href="./rail.css">
 </head>
 <body>
 
@@ -275,7 +276,7 @@ const RED = '#7B1E3D', RED_LT='#B0507A', GOLD='#C9A227', GOLD_LT='#E0BE63', BLUE
 const TEXT_DIM = '#605E5C';
 const GRID_COLOR = '#EDEBE9';
 
-Chart.defaults.font.family = "'Segoe UI', system-ui, sans-serif";
+Chart.defaults.font.family = "Helvetica, Arial, sans-serif";
 Chart.defaults.color = TEXT_DIM;
 Chart.defaults.borderColor = GRID_COLOR;
 
@@ -515,5 +516,6 @@ document.getElementById('resetBtn').addEventListener('click', ()=>{
 updateSliderUI();
 renderAll();
 </script>
+<script src="./site.js" data-variant="dark"></script>
 </body>
 </html>
