@@ -42,7 +42,7 @@ body{background:radial-gradient(1200px 800px at 28% 45%,#0f2142 0%,#0a1428 45%,#
 .axl{font-size:10px;fill:var(--mut)}.axv{font-size:10px;fill:var(--dim)}
 .selection{fill:#8cc4ff;fill-opacity:.12;stroke:#8cc4ff;stroke-opacity:.7}
 :focus-visible{outline:2px solid #8cc4ff;outline-offset:2px}
-@media(max-width:900px){body,html{overflow:auto}.stage{position:relative;inset:auto;grid-template-columns:1fr;grid-template-rows:56px auto 112px}#clockWrap{height:min(92vw,520px)}#mapWrap{height:min(60vw,360px)}.cap,.hint{display:none}}
+@media(max-width:900px){body,html{overflow:auto}.stage{position:relative;inset:auto;grid-template-columns:1fr;grid-template-rows:56px auto 112px}#clockWrap{height:660px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}#clock{position:relative;left:0;top:86px;width:680px;height:560px}#clockWrap::before{content:'Swipe sideways to see every terrain \2192';position:sticky;left:14px;top:0;display:block;font-size:11px;letter-spacing:.06em;color:var(--mut);padding:2px 14px;width:max-content}#mapWrap{height:min(60vw,360px)}.cap,.hint{display:none}}
 </style>
 </head>
 <body>
@@ -116,7 +116,7 @@ function drawClock(){
       +`<circle cx="${CX[i]}" cy="${alt}" r="${size*22}" fill="url(#gl)"/>`
       +`<g transform="translate(${CX[i]},${alt}) rotate(${ROT[i]-45}) scale(${size}) translate(-12,-12)"><path d="${PL}" fill="${on?'#fff':'#d6ebff'}"/></g>`
       +`<text x="${CX[i]}" y="${alt-size*20-8}" text-anchor="middle" font-size="17" font-weight="700" fill="#d6ebff">${n?(share*100).toFixed(0)+'%':'0%'}</text>`
-      +`<text x="${CX[i]}" y="${i===2?548:516}" text-anchor="middle" font-size="13" letter-spacing=".08em" fill="${on?'#d6ebff':'#8da2bf'}" font-weight="${on?700:400}">${l.toUpperCase().replace('NEAR AN ','')}</text>`
+      +`<text x="${CX[i]}" y="${i===2?548:516}" text-anchor="middle" font-size="13" letter-spacing=".08em" fill="${on?'#d6ebff':'#8da2bf'}" font-weight="${on?700:400}">${l.toUpperCase().replace('NEAR AN ','').replace('PLAIN OR VALLEY',W<900?'PLAIN/VALLEY':'PLAIN OR VALLEY')}</text>`
       +`<text x="${CX[i]}" y="${i===2?568:536}" text-anchor="middle" font-size="12" fill="#56677f">${fmt(n)}</text></g>`});
   clock.html(s);
   clock.selectAll('.tp').on('click',function(){const i=+this.dataset.i;S.site=S.site===i?null:i;sync(true)})

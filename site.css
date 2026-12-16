@@ -193,3 +193,4 @@ footer.pf{color:var(--mut);font-size:12.5px;padding:4px 2px}footer.pf a{color:va
 .sg .line-demo{border-left:1px solid var(--line);border-bottom:1px solid var(--line)}
 .sg .mini-line{position:relative}
 .sg .mock-title h4{color:var(--ink)}.sg h4{color:var(--ink)}
+@media(max-width:900px){.two{grid-template-columns:1fr!important;gap:24px}}

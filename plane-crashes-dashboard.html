@@ -88,6 +88,10 @@ td{padding:9px 4px;border-bottom:1px solid var(--line)}tr:last-child td{border:0
 @media(max-width:800px){.bh,.br{grid-template-columns:44px 1.3fr 1fr 60px}.bh span:nth-child(3),.br span:nth-child(3){display:none}}
 @media(max-width:900px){.rail .sub{display:none}.rail .rl{width:auto}.shell{grid-template-columns:1fr;margin:0;border-radius:0}.rail,.rail:hover{position:static;width:auto;flex-direction:row;overflow-x:auto;box-shadow:none;padding:8px}.rail a span{display:none}.rail hr{display:none}.g2,.g2e{grid-template-columns:1fr}.av span{display:none}.panel{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:560px){.kpis{gap:8px}.kpi{padding:10px}.kpi em{font-size:10px}.kpi span.l{font-size:11px}.content{padding:0 10px 14px}.top{margin:0 -10px}.panel{grid-template-columns:repeat(2,1fr)}}
+
+@media(max-width:900px){.shell{grid-template-columns:minmax(0,1fr)!important}.rw,.content,.content>*{min-width:0}.content{overflow-x:clip}h1{overflow-wrap:anywhere}.fl,.filters,.filterbar{flex-wrap:wrap}}
+
+@media(max-width:900px){.top{flex-wrap:wrap}.tabs{order:3;flex:1 0 100%}}
 </style></head><body>
 <div class="shell">
 <div class="rw"><nav class="rail" aria-label="Site">
