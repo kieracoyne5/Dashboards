@@ -11,6 +11,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#060a12;color:var(--ink);font-family:Helvetica,"Helvetica Neue",Arial,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
 body{background:radial-gradient(1200px 800px at 28% 45%,#0f2142 0%,#0a1428 45%,#060a12 80%)}
+#pan{display:contents}
 .stage{position:absolute;inset:0 0 0 64px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:56px minmax(0,1fr) 112px}
 .hdr{grid-column:1/-1;display:flex;align-items:center;gap:6px;padding:0 20px;border-bottom:1px solid #8cc4ff1f;background:#060a1299;backdrop-filter:blur(6px)}
 .hdr .cr{flex:1;font-size:13px;font-weight:700;color:var(--mut)}.hdr .cr b{color:var(--ink)}
@@ -42,11 +43,11 @@ body{background:radial-gradient(1200px 800px at 28% 45%,#0f2142 0%,#0a1428 45%,#
 .axl{font-size:10px;fill:var(--mut)}.axv{font-size:10px;fill:var(--dim)}
 .selection{fill:#8cc4ff;fill-opacity:.12;stroke:#8cc4ff;stroke-opacity:.7}
 :focus-visible{outline:2px solid #8cc4ff;outline-offset:2px}
-@media(max-width:900px){body,html{overflow:auto}.stage{position:relative;inset:auto;grid-template-columns:1fr;grid-template-rows:56px auto 112px}#clockWrap{height:660px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}#clock{position:relative;left:0;top:86px;width:680px;height:560px}#clockWrap::before{content:'Swipe sideways to see every terrain \2192';position:sticky;left:14px;top:0;display:block;font-size:11px;letter-spacing:.06em;color:var(--mut);padding:2px 14px;width:max-content}#mapWrap{height:min(60vw,360px)}.cap,.hint{display:none}}
+@media(max-width:900px){#pan{display:block;position:relative;overflow:auto;width:100%;height:calc(100vh - 66px);height:calc(100dvh - 66px);-webkit-overflow-scrolling:touch;overscroll-behavior:contain;cursor:grab}#bars{touch-action:none}.hint::after{content:" Drag to look around."}.stage{position:relative;inset:auto;width:1040px;min-height:100%;height:700px;grid-template-columns:minmax(0,1fr);grid-template-rows:56px minmax(0,1fr) 112px}}
 </style>
 </head>
 <body>
-<div class="stage">
+<div id="pan"><div class="stage">
 <header class="hdr"><div class="cr">Kiera Coyne &nbsp;/&nbsp; <b>Flight Log</b></div>
   <a class="ib" href="https://www.linkedin.com/in/kiera-coyne/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="f" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
   <a class="ib" href="https://public.tableau.com/app/profile/kiera5778/vizzes" target="_blank" rel="noopener" aria-label="Tableau Public"><svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></a>
@@ -57,6 +58,7 @@ body{background:radial-gradient(1200px 800px at 28% 45%,#0f2142 0%,#0a1428 45%,#
   <div class="cap"><b>AIRCRAFT INCIDENTS</b><span class="s" id="capy">1918&ndash;2022</span><br><span class="tg"><button id="mN" class="on">Incidents</button><button id="mF">Fatalities</button></span></div>
   <div class="hint">Click a plane or drag the timeline. Planes fly higher where more incidents happened.</div></div>
 <div id="tl"><button id="play" aria-label="Fly through the decades"><svg viewBox="0 0 24 24" id="pi"><path d="M7 4l13 8-13 8z"/></svg></button><svg id="bars"></svg><button id="reset">Clear selection</button></div>
+</div>
 </div>
 <div class="tip" id="tip"></div>
 <script>
