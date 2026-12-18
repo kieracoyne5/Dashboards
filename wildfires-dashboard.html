@@ -117,7 +117,13 @@ tr:last-child td{border-bottom:0}
 @media(max-width:900px){.top a.ib,.top .av{display:none}}
 
 /*MOBILEBAR*/
+.rail .mt,.rail .mbtn{display:none}
+.rail .sub a[data-t]{margin-left:16px;height:32px;font-size:12px}
 @media(max-width:900px){
+ .rail.open>button.rl{display:flex;flex:1 0 100%;width:100%;align-items:center;gap:14px;padding:13px 6px;border:0;border-top:1px solid #ffffff14;background:none;font-size:15px;font-weight:700;pointer-events:none}
+ .rail.open>button.rl .chev{display:none}
+ .rail.open>button.rl span{display:inline;opacity:1}
+ .rail.open .sub a{padding-left:28px}
  .rail .mt{background:none!important;padding:0!important;opacity:1!important;border:0!important;height:auto!important}
  #th,#theme{display:none}
  .rail,.rail:hover{position:static;width:auto;height:auto;min-height:56px;flex-direction:row;flex-wrap:wrap;overflow:visible;box-shadow:none;padding:8px 14px;align-items:center;gap:0}
@@ -141,22 +147,20 @@ tr:last-child td{border-bottom:0}
 <div class="rw"><nav class="rail" aria-label="Site">
  <a href="index.html" class="lg" title="Kiera Coyne"><img src="./kc-logo.png" alt=""><span>Kiera Coyne</span></a>
  <a href="index.html" title="Home"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
- <a href="portfolio.html" title="Portfolio"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span>Portfolio</span></a>
+ <button class="rl cur" id="ddb" aria-expanded="true" aria-controls="sub" title="Portfolio"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span>Portfolio</span><svg class="i chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+ <div class="sub" id="sub">
+  <a href="portfolio.html" title="All Dashboards"><svg class="i" viewBox="0 0 24 24"><path d="M12 2l10 5-10 5L2 7z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg><span>All Dashboards</span></a>
+  <a href="plane-crashes-dashboard.html" title="Flight incidents"><svg class="i" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg><span>Flight Incidents</span></a>
+  <a href="flight-log.html" title="Flight Log"><svg class="i" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>Flight Log</span></a>
+  <a href="wildfires-dashboard.html" class="on" aria-current="page" title="Wildfires"><svg class="i" viewBox="0 0 24 24"><path d="M12 2c1 3.5 5 5.6 5 10.5a5 5 0 0 1-10 0c0-2 .9-3.5 2-4.7.2 1.6 1 2.7 2 3.2C10.8 8.4 11.2 5 12 2z"/></svg><span>Wildfires</span></a><a href="#" data-t="ov" class="on" title="Overview"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Overview</span></a><a href="#" data-t="pt" title="Patterns"><svg class="i" viewBox="0 0 24 24"><circle cx="7" cy="17" r="3"/><circle cx="14" cy="18" r="2"/><circle cx="11" cy="10" r="3.5"/><circle cx="18" cy="10" r="2"/></svg><span>Patterns</span></a>
+  <a href="wildfire-embers.html" title="Wildfire Embers"><svg class="i" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>Wildfire Embers</span></a>
+  <a href="wine-quality-dashboard.html" title="Wine quality"><svg class="i" viewBox="0 0 24 24"><path d="M12 2.7S5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2.7 12 2.7z"/></svg><span>Wine · Tableau</span></a>
+  <a href="aviation-history-dashboard.html" title="Aviation history"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Aviation · Tableau</span></a>
+  <a href="wine-quality-powerbi.html" title="Wine Power BI"><svg class="i" viewBox="0 0 24 24"><path d="M8 22h8M12 15v7"/><path d="M7 2h10l1 7a6 6 0 0 1-12 0z"/></svg><span>Wine · Power BI</span></a>
+  <a href="aviation-history-powerbi.html" title="Aviation Power BI"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span>Aviation · Power BI</span></a>
+ </div>
  <a href="style-guide.html" title="Style Guide"><svg class="i" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V22h16"/></svg><span>Style Guide</span></a>
  <a href="design-options.html" title="Design Options"><svg class="i" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg><span>Design Options</span></a>
- <hr>
- <button class="rl cur" id="ddb" aria-expanded="true" aria-controls="sub" title="Wildfires"><svg class="i" viewBox="0 0 24 24"><path d="M12 2c1 3.5 5 5.6 5 10.5a5 5 0 0 1-10 0c0-2 .9-3.5 2-4.7.2 1.6 1 2.7 2 3.2C10.8 8.4 11.2 5 12 2z"/></svg><span>Wildfires</span><svg class="i chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
- <div class="sub" id="sub">
-  <a href="#" data-t="ov" class="on" title="Overview"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Overview</span></a>
-  <a href="#" data-t="pt" title="Patterns"><svg class="i" viewBox="0 0 24 24"><circle cx="7" cy="17" r="3"/><circle cx="14" cy="18" r="2"/><circle cx="11" cy="10" r="3.5"/><circle cx="18" cy="10" r="2"/></svg><span>Patterns</span></a>
- </div>
- <a href="plane-crashes-dashboard.html" title="Flight incidents"><svg class="i" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg><span>Flight Incidents</span></a>
- <a href="flight-log.html" title="Flight Log"><svg class="i" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>Flight Log</span></a>
- <a href="wildfire-embers.html" title="Wildfire Embers"><svg class="i" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>Wildfire Embers</span></a>
- <a href="wine-quality-dashboard.html" title="Wine quality"><svg class="i" viewBox="0 0 24 24"><path d="M12 2.7S5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2.7 12 2.7z"/></svg><span>Wine · Tableau</span></a>
- <a href="aviation-history-dashboard.html" title="Aviation history"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Aviation · Tableau</span></a>
- <a href="wine-quality-powerbi.html" title="Wine Power BI"><svg class="i" viewBox="0 0 24 24"><path d="M8 22h8M12 15v7"/><path d="M7 2h10l1 7a6 6 0 0 1-12 0z"/></svg><span>Wine · Power BI</span></a>
- <a href="aviation-history-powerbi.html" title="Aviation Power BI"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span>Aviation · Power BI</span></a>
 </nav></div>
   <main>
     <header class="top">

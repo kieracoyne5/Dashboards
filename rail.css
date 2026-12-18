@@ -10,7 +10,10 @@
 .rail .lg{margin-bottom:8px;padding:0 8px}.rail .lg img{width:26px;height:26px;object-fit:contain;background:#fff;border-radius:7px;padding:2px;flex:none}
 .rail hr{border:0;border-top:1px solid var(--r-line);margin:8px 4px;width:calc(100% - 8px)}
 .rail .chev{width:14px;height:14px;transition:transform .2s;margin-left:auto}.rail .rl[aria-expanded=false] .chev{transform:rotate(-90deg)}
+.rail .mt,.rail .mbtn{display:none}
 .rail .sub{display:flex;flex-direction:column;gap:2px}.rail .sub[hidden]{display:none}.rail .sub a{height:36px;font-size:12.5px}
+.rail .sub a[data-t]{margin-left:16px;height:32px;font-size:12px}
+
 /* Embedded on a dashboard page that has its own layout */
 .rail.rail-fixed{position:fixed;top:0;left:0;bottom:0;inset:0 auto 0 0}
 .rail-dark{--r-panel:#0f1a2e;--r-line:#263752;--r-mut:#9aa6ba;--r-ink:#eef1f6;--r-soft:#14223b;--r-blue:#e3c065;--r-sel:#1b2c4a}
@@ -26,6 +29,10 @@ body.has-rail{padding-left:64px}
  .rail .mbtn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
  .rail.open>a:not(.lg):not(.mt):not(.mbtn),.rail.open .sub a{display:flex;flex:1 0 100%;width:100%;align-items:center;gap:14px;padding:13px 6px;border-top:1px solid #ffffff14;font-size:15px}
  .rail.open a span{display:inline}
+ .rail.open>button.rl{display:flex;flex:1 0 100%;width:100%;align-items:center;gap:14px;padding:13px 6px;border:0;border-top:1px solid #ffffff14;background:none;font-size:15px;font-weight:700;pointer-events:none}
+ .rail.open>button.rl .chev{display:none}
+ .rail.open>button.rl span{display:inline;opacity:1}
+ .rail.open .sub a{padding-left:28px}
  .rail.open .lg span{display:none}
  .rail.open .sub{display:flex!important;flex-direction:column;flex:1 0 100%;width:100%}
  .rail.open .sub a[data-t]{display:none!important}
