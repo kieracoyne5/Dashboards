@@ -7,9 +7,9 @@
   var here=(location.pathname.split('/').pop()||'index.html');
   var onDash=DASH.some(function(d){return d[0]===here});
   function link(a){return '<a href="'+a[0]+'" title="'+a[1]+'"'+(a[0]===here?' class="on" aria-current="page"':'')+'>'+ic(a[2])+'<span>'+a[1]+'</span></a>'}
-  var HOME=NAV[0],PF=NAV[1],REST=NAV.slice(2),open=onDash||here==='portfolio.html';
+  var HOME=NAV[0],PF=NAV[1],REST=NAV.slice(2),open=false;
   var html='<a href="index.html" class="lg" title="Kiera Coyne"><img src="kc-logo.png" alt=""><span>Kiera Coyne</span></a>'+link(HOME)
-   +'<button class="rl'+(open?' cur':'')+'" id="ddb" aria-expanded="'+(open?'true':'false')+'" aria-controls="sub" title="Portfolio">'+ic('grid')+'<span>Portfolio</span>'+ic('chev','chev')+'</button>'
+   +'<button class="rl'+((onDash||here==='portfolio.html')?' cur':'')+'" id="ddb" aria-expanded="'+(open?'true':'false')+'" aria-controls="sub" title="Portfolio">'+ic('grid')+'<span>Portfolio</span>'+ic('chev','chev')+'</button>'
    +'<div class="sub" id="sub"'+(open?'':' hidden')+'>'+link(['portfolio.html','All Dashboards','layers'])+DASH.map(link).join('')+'</div>'
    +REST.map(link).join('');
   var host=document.getElementById('rail');

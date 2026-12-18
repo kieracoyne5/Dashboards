@@ -29,12 +29,13 @@ body.has-rail{padding-left:64px}
  .rail .mbtn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
  .rail.open>a:not(.lg):not(.mt):not(.mbtn),.rail.open .sub a{display:flex;flex:1 0 100%;width:100%;align-items:center;gap:14px;padding:13px 6px;border-top:1px solid #ffffff14;font-size:15px}
  .rail.open a span{display:inline}
- .rail.open>button.rl{display:flex;flex:1 0 100%;width:100%;align-items:center;gap:14px;padding:13px 6px;border:0;border-top:1px solid #ffffff14;background:none;font-size:15px;font-weight:700;pointer-events:none}
- .rail.open>button.rl .chev{display:none}
- .rail.open>button.rl span{display:inline;opacity:1}
+ .rail.open>button#ddb.rl{display:flex;flex:1 0 100%;width:100%;align-items:center;gap:14px;padding:13px 6px;border:0;border-top:1px solid #ffffff14;background:none;font-size:15px;font-weight:700;cursor:pointer;color:inherit}
+ .rail.open>button#ddb .chev{display:block;margin-left:auto;width:16px;height:16px}
+ .rail.open>button#ddb span{display:inline;opacity:1}
  .rail.open .sub a{padding-left:28px}
  .rail.open .lg span{display:none}
- .rail.open .sub{display:flex!important;flex-direction:column;flex:1 0 100%;width:100%}
+ .rail.open .sub:not([hidden]){display:flex;flex-direction:column;flex:1 0 100%;width:100%}
+ .rail.open .sub[hidden]{display:none}
  .rail.open .sub a[data-t]{display:none!important}
  .rail.rail-fixed{position:static}body.has-rail{padding-left:0}
  .sitebar{display:none}body.has-sitebar{padding-top:0}

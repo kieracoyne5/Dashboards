@@ -103,9 +103,9 @@ td{padding:9px 4px;border-bottom:1px solid var(--line)}tr:last-child td{border:0
 .rail .mt,.rail .mbtn{display:none}
 .rail .sub a[data-t]{margin-left:16px;height:32px;font-size:12px}
 @media(max-width:900px){
- .rail.open>button.rl{display:flex;flex:1 0 100%;width:100%;align-items:center;gap:14px;padding:13px 6px;border:0;border-top:1px solid #ffffff14;background:none;font-size:15px;font-weight:700;pointer-events:none}
- .rail.open>button.rl .chev{display:none}
- .rail.open>button.rl span{display:inline;opacity:1}
+ .rail.open>button#ddb.rl{display:flex;flex:1 0 100%;width:100%;align-items:center;gap:14px;padding:13px 6px;border:0;border-top:1px solid #ffffff14;background:none;font-size:15px;font-weight:700;cursor:pointer;color:inherit}
+ .rail.open>button#ddb .chev{display:block;margin-left:auto;width:16px;height:16px}
+ .rail.open>button#ddb span{display:inline;opacity:1}
  .rail.open .sub a{padding-left:28px}
  .rail .mt{background:none!important;padding:0!important;opacity:1!important;border:0!important;height:auto!important}
  #th,#theme{display:none}
@@ -118,7 +118,8 @@ td{padding:9px 4px;border-bottom:1px solid var(--line)}tr:last-child td{border:0
  .rail.open>a:not(.lg):not(.mt):not(.mbtn),.rail.open .sub a{display:flex;flex:1 0 100%;width:100%;align-items:center;gap:14px;padding:13px 6px;border-top:1px solid #ffffff14;font-size:15px}
  .rail.open a span{display:inline}
  .rail.open .lg span{display:none}
- .rail.open .sub{display:flex!important;flex-direction:column;flex:1 0 100%;width:100%}
+ .rail.open .sub:not([hidden]){display:flex;flex-direction:column;flex:1 0 100%;width:100%}
+ .rail.open .sub[hidden]{display:none}
  .rail.open .sub a[data-t]{display:none!important}
  .rail.rail-fixed{position:static}body.has-rail{padding-left:0 .rail.open a span{opacity:1}
  .rail,.rail:hover,.rail:focus-within{position:static;inset:auto;width:auto;border-right:0;border-bottom:1px solid var(--line)}
@@ -128,8 +129,8 @@ td{padding:9px 4px;border-bottom:1px solid var(--line)}tr:last-child td{border:0
 <div class="rw"><nav class="rail" aria-label="Site">
  <a href="index.html" class="lg" title="Kiera Coyne"><img src="./kc-logo.png" alt=""><span>Kiera Coyne</span></a>
  <a href="index.html" title="Home"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
- <button class="rl cur" id="ddb" aria-expanded="true" aria-controls="sub" title="Portfolio"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span>Portfolio</span><svg class="i chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
- <div class="sub" id="sub">
+ <button class="rl cur" id="ddb" aria-expanded="false" aria-controls="sub" title="Portfolio"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span>Portfolio</span><svg class="i chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+ <div class="sub" id="sub" hidden>
   <a href="portfolio.html" title="All Dashboards"><svg class="i" viewBox="0 0 24 24"><path d="M12 2l10 5-10 5L2 7z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg><span>All Dashboards</span></a>
   <a href="plane-crashes-dashboard.html" class="on" aria-current="page" title="Flight incidents"><svg class="i" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg><span>Flight Incidents</span></a><a href="#" data-t="ov" class="on" title="Overview"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Overview</span></a><a href="#" data-t="ca" title="Causes"><svg class="i" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg><span>Causes</span></a><a href="#" data-t="dv" title="Deep Dive"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><span>Deep Dive</span></a>
   <a href="flight-log.html" title="Flight Log"><svg class="i" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>Flight Log</span></a>
