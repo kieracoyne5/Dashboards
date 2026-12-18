@@ -113,6 +113,27 @@ tr:last-child td{border-bottom:0}
 @media(max-width:900px){.shell{grid-template-columns:minmax(0,1fr)!important}.rw,.content,.content>*{min-width:0}.content{overflow-x:clip}h1{overflow-wrap:anywhere}.fl,.filters,.filterbar{flex-wrap:wrap}}
 
 @media(max-width:900px){.rail .sub{display:none}.rail .rl{width:auto}.rail,.rail:hover{position:static;width:auto;flex-direction:row;overflow-x:auto;box-shadow:none;padding:8px}.rail a span,.rail button span{display:none}.rail hr{display:none}.rail .sub,.rail .grp{display:none}}
+
+@media(max-width:900px){.top a.ib,.top .av{display:none}}
+
+/*MOBILEBAR*/
+@media(max-width:900px){
+ .rail .mt{background:none!important;padding:0!important;opacity:1!important;border:0!important;height:auto!important}
+ #th,#theme{display:none}
+ .rail,.rail:hover{position:static;width:auto;height:auto;min-height:56px;flex-direction:row;flex-wrap:wrap;overflow:visible;box-shadow:none;padding:8px 14px;align-items:center;gap:0}
+ .rail>*:not(.lg):not(.mt):not(.mbtn){display:none}
+ .rail .lg{width:auto;padding:0;flex:none}.rail .lg span{display:none}.rail .lg img{width:38px;height:38px}
+ .rail .mt{flex:1;min-width:0;margin-left:12px;font:700 15px/1.2 Helvetica,"Helvetica Neue",Arial,sans-serif;color:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .rail .mbtn{flex:none;width:42px;height:42px;border-radius:10px;border:0;background:none;color:inherit;display:grid;place-items:center;cursor:pointer}
+ .rail .mbtn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+ .rail.open>a:not(.lg):not(.mt):not(.mbtn),.rail.open .sub a{display:flex;flex:1 0 100%;width:100%;align-items:center;gap:14px;padding:13px 6px;border-top:1px solid #ffffff14;font-size:15px}
+ .rail.open a span{display:inline}
+ .rail.open .lg span{display:none}
+ .rail.open .sub{display:flex!important;flex-direction:column;flex:1 0 100%;width:100%}
+ .rail.open .sub a[data-t]{display:none!important}
+ .rail.rail-fixed{position:static}body.has-rail{padding-left:0 .rail.open a span{opacity:1}
+ .rail,.rail:hover,.rail:focus-within{position:static;inset:auto;width:auto;border-right:0;border-bottom:1px solid var(--line)}
+}
 </style>
 </head>
 <body>
@@ -575,6 +596,21 @@ let rt; window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(upd
 let st=null; try{st=localStorage.getItem('fd-theme')}catch(e){}
 document.documentElement.dataset.theme = st || 'dark';
 window.__ready = true; update();
+</script>
+<script>
+/* Mobile menu: one compact bar with a menu button */
+(function(){
+  var H='<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',X='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  function go(){var r=document.querySelector('nav.rail');if(!r||r.getAttribute('data-m'))return;r.setAttribute('data-m','1');
+    var lg=r.querySelector('.lg');if(!lg)return;
+    var t=document.createElement('span');t.className='mt';var on=r.querySelector('a.on[aria-current] span');t.textContent=on?on.textContent:(document.title||'').split('|')[0].trim();
+    var b=document.createElement('button');b.type='button';b.className='mbtn';b.setAttribute('aria-label','Menu');b.setAttribute('aria-expanded','false');b.innerHTML=H;
+    lg.after(t);t.after(b);var tg=document.querySelector('#th,#theme');if(tg){var m=document.createElement('button');m.type='button';m.className='mbtn mth';m.setAttribute('aria-label','Toggle light and dark mode');m.innerHTML='<svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>';m.addEventListener('click',function(){tg.click()});t.after(m);}
+    b.addEventListener('click',function(){var o=r.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.innerHTML=o?X:H});
+    r.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(a&&!a.classList.contains('lg')&&a.getAttribute('href')!=='#'){r.classList.remove('open');b.innerHTML=H}});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
 </script>
 </body>
 </html>

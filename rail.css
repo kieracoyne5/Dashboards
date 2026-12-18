@@ -16,9 +16,22 @@
 .rail-dark{--r-panel:#0f1a2e;--r-line:#263752;--r-mut:#9aa6ba;--r-ink:#eef1f6;--r-soft:#14223b;--r-blue:#e3c065;--r-sel:#1b2c4a}
 body.has-rail{padding-left:64px}
 @media(max-width:900px){
- .rail,.rail:hover{position:static;width:auto;flex-direction:row;overflow-x:auto;box-shadow:none;padding:8px;align-items:center}
- .rail a span,.rail .rl span,.rail .chev,.rail hr{display:none}.rail .sub{flex-direction:row;display:flex}.rail a,.rail .rl{width:auto}
+ .rail,.rail:hover{position:static;width:auto;height:auto;min-height:56px;flex-direction:row;flex-wrap:wrap;overflow:visible;box-shadow:none;padding:8px 14px;align-items:center;gap:0}
+ .rail>*:not(.lg):not(.mt):not(.mbtn){display:none}
+ .rail .lg{width:auto;padding:0;flex:none}.rail .lg span{display:none}.rail .lg img{width:38px;height:38px}
+ .rail .mt{flex:1;min-width:0;margin-left:12px;font:700 15px/1.2 Helvetica,"Helvetica Neue",Arial,sans-serif;color:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .rail .mt{background:none!important;padding:0!important;opacity:1!important;border:0!important;height:auto!important}
+ #th,#theme{display:none}
+ .rail .mbtn{flex:none;width:42px;height:42px;border-radius:10px;border:0;background:none;color:inherit;display:grid;place-items:center;cursor:pointer}
+ .rail .mbtn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+ .rail.open>a:not(.lg):not(.mt):not(.mbtn),.rail.open .sub a{display:flex;flex:1 0 100%;width:100%;align-items:center;gap:14px;padding:13px 6px;border-top:1px solid #ffffff14;font-size:15px}
+ .rail.open a span{display:inline}
+ .rail.open .lg span{display:none}
+ .rail.open .sub{display:flex!important;flex-direction:column;flex:1 0 100%;width:100%}
+ .rail.open .sub a[data-t]{display:none!important}
  .rail.rail-fixed{position:static}body.has-rail{padding-left:0}
+ .sitebar{display:none}body.has-sitebar{padding-top:0}
+}
 }
 
 /* top bar for standalone dashboards */
@@ -28,4 +41,3 @@ body.has-rail{padding-left:64px}
 .sitebar svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.sitebar svg.f{fill:currentColor;stroke:none}
 .sitebar .av{display:flex;align-items:center;gap:10px;margin-left:6px;color:#98a2b3;font-weight:700;font-size:13px;text-decoration:none}.sitebar .av img{width:34px;height:34px;border-radius:50%;background:#fff;padding:3px;object-fit:contain}
 body.has-sitebar{padding-top:56px}
-@media(max-width:900px){.sitebar{position:static;left:auto}body.has-sitebar{padding-top:0}.sitebar .av span{display:none}}

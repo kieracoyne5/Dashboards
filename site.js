@@ -42,3 +42,17 @@
   document.addEventListener('click',function(){closeAll()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll()});
 })();
+
+/* Mobile menu: one compact bar with a menu button */
+(function(){
+  var H='<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',X='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  function go(){var r=document.querySelector('nav.rail');if(!r||r.getAttribute('data-m'))return;r.setAttribute('data-m','1');
+    var lg=r.querySelector('.lg');if(!lg)return;
+    var t=document.createElement('span');t.className='mt';var on=r.querySelector('a.on[aria-current] span');t.textContent=on?on.textContent:(document.title||'').split('|')[0].trim();
+    var b=document.createElement('button');b.type='button';b.className='mbtn';b.setAttribute('aria-label','Menu');b.setAttribute('aria-expanded','false');b.innerHTML=H;
+    lg.after(t);t.after(b);var tg=document.querySelector('#th,#theme');if(tg){var m=document.createElement('button');m.type='button';m.className='mbtn mth';m.setAttribute('aria-label','Toggle light and dark mode');m.innerHTML='<svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>';m.addEventListener('click',function(){tg.click()});t.after(m);}
+    b.addEventListener('click',function(){var o=r.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.innerHTML=o?X:H});
+    r.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(a&&!a.classList.contains('lg')&&a.getAttribute('href')!=='#'){r.classList.remove('open');b.innerHTML=H}});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
